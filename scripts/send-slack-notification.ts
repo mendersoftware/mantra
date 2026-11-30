@@ -231,8 +231,8 @@ const isWithinNotificationWindow = (): boolean => {
   const now = new Date();
   const hour = now.getUTCHours();
 
-  // Only run weekdays between 07:00 and 08:00 UTC w/ Sunday being day 0
-  return hour === notificationWindowHour && now.getDay() > 0 && now.getDay() < 6;
+  // Only run between 07:00 and 08:00 UTC
+  return hour === notificationWindowHour;
 };
 
 const buildStatusFiles = ['ui/nightliesBuildStatus.json', 'ui/repoBuildStatus.json'];
