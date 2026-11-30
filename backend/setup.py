@@ -8,7 +8,7 @@ setup_params = dict(
         "celery",
         "falcon",
         "oslo.config",
-        "psycopg2",
+        "psycopg[binary]",
         "sqlalchemy",
         "xunitparser",
     ],

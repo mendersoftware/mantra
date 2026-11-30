@@ -76,13 +76,13 @@ class ProjectsResource(Resources):
 
 
 class ProjectResource(Resource):
-    ROUTE = "/projects/{project_id}"
+    ROUTE = "/projects/{project_id:int}"
     RESOURCE_CLASS = Project
     RESOURCE_ID_KEY = "project_id"
 
 
 class BuildsResource(Resources):
-    ROUTE = "/projects/{project_id}/builds"
+    ROUTE = "/projects/{project_id:int}/builds"
     RESOURCE_CLASS = Build
 
     def on_post(self, req, resp, **kwargs):
@@ -98,13 +98,13 @@ class BuildsResource(Resources):
 
 
 class BuildResource(Resource):
-    ROUTE = "/projects/{project_id}/builds/{build_id}"
+    ROUTE = "/projects/{project_id:int}/builds/{build_id:int}"
     RESOURCE_CLASS = Build
     RESOURCE_ID_KEY = "build_id"
 
 
 class LastCountByStatusResultsResource(Resources):
-    ROUTE = "/projects/{project_id}/status/{status}/count/{count}"
+    ROUTE = "/projects/{project_id:int}/status/{status}/count/{count:int}"
     RESOURCE_CLASS = Result
 
     def on_get(self, req, resp, **kwargs):
@@ -115,7 +115,7 @@ class LastCountByStatusResultsResource(Resources):
 
 
 class LastCountByTestNameResultsResource(Resources):
-    ROUTE = "/projects/{project_id}/test_name/{test_name}/count/{count}"
+    ROUTE = "/projects/{project_id:int}/test_name/{test_name}/count/{count:int}"
     RESOURCE_CLASS = Result
 
     def on_get(self, req, resp, **kwargs):
@@ -126,12 +126,12 @@ class LastCountByTestNameResultsResource(Resources):
 
 
 class ProjectResultsResource(Resources):
-    ROUTE = "/projects/{project_id}/results"
+    ROUTE = "/projects/{project_id:int}/results"
     RESOURCE_CLASS = Result
 
 
 class ResultsResource(Resources):
-    ROUTE = "/projects/{project_id}/builds/{build_id}/results"
+    ROUTE = "/projects/{project_id:int}/builds/{build_id:int}/results"
     RESOURCE_CLASS = Result
 
     def on_post(self, req, resp, **kwargs):
@@ -152,7 +152,7 @@ class ResultsResource(Resources):
 
 
 class ResultResource(Resource):
-    ROUTE = "/projects/{project_id}/builds/{build_id}/results/{result_id}"
+    ROUTE = "/projects/{project_id:int}/builds/{build_id:int}/results/{result_id:int}"
     RESOURCE_CLASS = Result
     RESOURCE_ID_KEY = "result_id"
 
@@ -181,7 +181,7 @@ class SpuriousResource(Resource):
 class FalsePositiveResource(Resource):
     """Endpoint to mark/unmark test results as false positive."""
 
-    ROUTE          = "/results/{result_id}/false-positive"
+    ROUTE          = "/results/{result_id:int}/false-positive"
     RESOURCE_CLASS = Result
     RESOURCE_ID_KEY = "result_id"
 
